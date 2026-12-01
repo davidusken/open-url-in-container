@@ -108,6 +108,9 @@ async function newTab(container, params) {
 		url: params.url,
 		index: params.index,
 		pinned: params.pinned,
+		// Follow the opener tab: a link opened in the background
+		// (Ctrl/Cmd+click, middle click) stays in the background.
+		active: currentTab.active,
 	}
 
 	if (browserInfo.version >= 58) {

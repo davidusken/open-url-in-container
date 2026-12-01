@@ -2,7 +2,13 @@
     "manifest_version": 2,
     "name": "Open external links in a container",
     "description": "This extension enables support for opening links in specific containers using custom protocol handler. It works for terminal, OS shortcuts and regular HTML pages.",
-    "version": "1.0.3",
+    "version": "1.0.3.1",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "open-url-in-container-bg@davidusken.github.io",
+            "data_collection_permissions": { "required": ["none"] }
+        }
+    },
 
     "icons": {
       "48": "icons/extension-48.png",

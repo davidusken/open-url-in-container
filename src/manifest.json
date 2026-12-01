@@ -18,7 +18,7 @@
     "protocol_handlers": [
         {
           "protocol": "ext+container",
-          "name": "Open URL in a container",
+          "name": "Open URL in a container (background tabs)",
           "uriTemplate": "/opener.html#%s"
         }
     ],

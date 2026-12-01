@@ -23,6 +23,7 @@ const schema = {
 	index: [integer],
 	pinned: [boolean],
 	openInReaderMode: [boolean],
+	background: [boolean],
     
     // global validators
     __validators: [atLeastOneRequired(['id', 'name'])],
@@ -108,9 +109,9 @@ async function newTab(container, params) {
 		url: params.url,
 		index: params.index,
 		pinned: params.pinned,
-		// Follow the opener tab: a link opened in the background
-		// (Ctrl/Cmd+click, middle click) stays in the background.
-		active: currentTab.active,
+		// background=true, or a link already opened in a background tab,
+		// keeps the new tab in the background.
+		active: !params.background && currentTab.active,
 	}
 
 	if (browserInfo.version >= 58) {
@@ -120,6 +121,17 @@ async function newTab(container, params) {
 	}
 
 	await browser.tabs.create(createTabParams)
+
+	// Firefox may have selected this opener tab even for a background
+	// click; go back to the tab the link was clicked in before closing it.
+	if (params.background && currentTab.active && currentTab.openerTabId !== undefined) {
+		try {
+			await browser.tabs.update(currentTab.openerTabId, { active: true })
+		} catch (e) {
+			console.warn(`cannot return to the opener tab: ${e}`)
+		}
+	}
+
 	await browser.tabs.remove(currentTab.id)
 }
 
